@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-reach-ptbr"
+version = "0.1.0"
+description = "Busca e leitura pública da web para agentes, em português brasileiro"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+media = ["yt-dlp>=2025.1.26"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent-reach-br = "agent_reach_br.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent_reach_br"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
